@@ -512,3 +512,30 @@ class VyomApp(App):
         if SPACE_API_KEY == "YOUR_API_KEY_HERE":
             self.sky_detail_lbl.text = (
                 f"Direction: {self.direction_text} ({int(self.heading)}°) | GPS: {self.latitude:.2f}, {self.longitude:.2f}\n"
+                f"Query: {target} — Add SPACE_API_KEY in main.py for live star-plate identification."
+            )
+
+    def open_fullscreen_compass(self, *args):
+        self.compass_modal = FullScreenCompassModal(self)
+        self.compass_modal.update_heading(self.heading, self.direction_text, self.tilt_mode, self.pitch)
+        self.compass_modal.open()
+
+    def open_space_search(self, *args):
+        self.search_modal = SpaceSearchModal(self)
+        self.search_modal.open()
+
+    def on_back_button(self, window, key, *args):
+        if key == 27:
+            if self.compass_modal:
+                self.compass_modal.dismiss()
+                self.compass_modal = None
+                return True
+            if self.search_modal:
+                self.search_modal.dismiss()
+                self.search_modal = None
+                return True
+        return False
+
+
+if __name__ == "__main__":
+    VyomApp().run()
